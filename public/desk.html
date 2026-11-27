@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Staff desk · Arizona Accident Desk</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+<div class="bar">
+<a class="brand" href="/">
+<span class="mark" aria-hidden="true">A</span>Arizona Accident Desk</a>
+<nav aria-label="Main navigation">
+<a href="/">Overview</a>
+<a href="/data">Crash data</a>
+<a href="/desk" aria-current="page">Staff desk</a>
+</nav>
+</div>
+</header>
+<main id="main" class="desk">
+<section class="intro">
+<p class="eyebrow">Partner workspace</p>
+<h1>Callback desk</h1>
+<p>Review requests, record bookings, and see which local channels bring people in.</p>
+</section>
+<section class="card">
+<form id="login">
+<label>Workspace key<input id="key" type="password" required autocomplete="off">
+</label>
+<button>Open workspace</button>
+</form>
+<p id="hint">
+</p>
+<p id="msg" role="status">
+</p>
+<div id="work" hidden>
+<h2 id="office">
+</h2>
+<button id="logout">Lock workspace</button>
+<h3>Campaign links</h3>
+<select id="area">
+<option>Pima</option>
+<option>Maricopa</option>
+</select>
+<select id="channel">
+<option>google</option>
+<option>facebook</option>
+<option>instagram</option>
+<option>community</option>
+<option>partner</option>
+</select>
+<label>Destination URL<input id="link" readonly>
+</label>
+<h3>Channel performance</h3>
+<div id="metrics">
+</div>
+<button id="brief">Generate campaign brief</button>
+<p id="advice" role="status">
+</p>
+<h3>Requests</h3>
+<button id="refresh">Refresh queue</button>
+<div id="rows">
+</div>
+</div>
+</section>
+</main>
+<footer>
+<strong>Fast Elite Rehabilitation LLC</strong>
+<span>Tucson, Arizona</span>
+</footer>
+<script src="/desk.js" defer>
+</script>
+</body>
+</html>

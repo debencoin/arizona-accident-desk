@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{area}} callback requests · Arizona Accident Desk</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+<div class="bar">
+<a class="brand" href="/">
+<span class="mark" aria-hidden="true">A</span>Arizona Accident Desk</a>
+<nav aria-label="Main navigation">
+<a href="/" aria-current="page">Overview</a>
+<a href="/data">Crash data</a>
+<a href="/desk">Staff desk</a>
+</nav>
+</div>
+</header>
+<main id="main" class="index">
+<section class="hero">
+<div class="hero-copy">
+<p class="eyebrow">{{area}} accident resources</p>
+<h1>After a crash,<br>start here.</h1>
+<p>Check local dispatches, find a collision report, or request a physical therapy callback from Fast Elite Rehabilitation.</p>
+<div class="actions">
+<a class="button primary" href="/data#live">View crash dispatches <span aria-hidden="true">→</span>
+</a>
+<a class="button secondary" href="#callback">Request a callback</a>
+</div>
+</div>
+<img class="coverage" src="/coverage.webp" width="1240" height="848" alt="Arizona coverage map highlighting Maricopa County around Phoenix and Pima County around Tucson.">
+</section>
+<div class="resources">
+<section class="card resource">
+<p class="eyebrow">Public records</p>
+<h2>Find a collision report</h2>
+<p>Start with the agency that investigated the crash.</p>
+<a class="text-link" href="/data#reports">View report portals →</a>
+</section>
+<section class="card resource">
+<p class="eyebrow">County data</p>
+<h2>Explore crash trends</h2>
+<p>Compare county totals or download individual fatal-crash records.</p>
+<a class="text-link" href="/data#county">Explore the data →</a>
+</section>
+</div>
+<section class="card" id="callback">
+<p class="eyebrow">Fast Elite Rehabilitation</p>
+<h2>Request a callback</h2>
+<p>Call the clinic and leave your first name and return number, or open a text request on your phone.</p>
+<nav>
+<a class="button primary" href="tel:+15205237779">Call 520-523-7779</a>
+<a class="button secondary" id="text-request" href="sms:+15205237779">Open text request</a>
+</nav>
+<p class="small">Suggested text: “Please call me about scheduling physical therapy.” Review the message and tap Send in your messaging app. Please leave medical and accident details out of your message.</p>
+</section>
+<section class="card" id="online" hidden>
+<h2>Request a callback online</h2>
+<p id="mode" role="status">
+</p>
+<form id="intake">
+<label>County<select id="county" required>
+<option value="">Select county</option>
+<option>Pima</option>
+<option>Maricopa</option>
+</select>
+</label>
+<div id="details" hidden>
+<label>First name<input id="first" maxlength="80" autocomplete="given-name">
+</label>
+<label>Callback number<input type="tel" id="phone" autocomplete="tel">
+</label>
+</div>
+<fieldset id="triage">
+<legend>Optional: help staff call you back sooner</legend>
+<label>When did it happen?<select id="q-when"><option value="">Prefer not to say</option><option value="7d">In the last 7 days</option><option value="30d">In the last 30 days</option><option value="6m">In the last 6 months</option><option value="older">More than 6 months ago</option></select></label>
+<label>Are you hurting or in pain?<select id="q-hurt"><option value="">Prefer not to say</option><option value="yes">Yes</option><option value="unsure">Not sure</option><option value="no">No</option></select></label>
+<label>Care received so far<select id="q-care"><option value="">Prefer not to say</option><option value="none">None yet</option><option value="er">ER or urgent care</option><option value="other">Doctor, chiropractor or other</option></select></label>
+<label>Do you already have a lawyer for this?<select id="q-counsel"><option value="">Prefer not to say</option><option value="no">No</option><option value="yes">Yes</option></select></label>
+<p class="small">These answers are optional and only help staff decide who to call first. Do not type medical details here.</p>
+</fieldset>
+<fieldset>
+<legend>Who may call you?</legend>
+<div id="choices">
+</div>
+</fieldset>
+<p class="small">Each choice is optional. You may choose any attorney or care provider. Submitting a request does not establish representation or commit you to treatment.</p>
+<button id="send" disabled>Submit request</button>
+</form>
+<div id="notice" role="status">
+</div>
+</section>
+<details id="withdrawal" hidden>
+<summary>Withdraw a callback request</summary>
+<label>Private receipt code<input id="receipt" autocomplete="off">
+</label>
+<button id="withdraw">Withdraw request</button>
+<p id="result" role="status">
+</p>
+</details>
+</main>
+<footer>
+<strong>Fast Elite Rehabilitation LLC</strong>
+<span>Tucson, Arizona</span>
+</footer>
+<script src="/app.js" defer>
+</script>
+</body>
+</html>
