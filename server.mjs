@@ -14,8 +14,8 @@ if(live && (!env.DATA_PATH?.startsWith('/') || !/^[a-f0-9]{64}$/i.test(env.DATA_
 const key=live?Buffer.from(env.DATA_KEY,'hex'):randomBytes(32);
 const db=new DatabaseSync(live?env.DATA_PATH:':memory:');
 db.exec('PRAGMA journal_mode=WAL; CREATE TABLE IF NOT EXISTS requests(id TEXT PRIMARY KEY, batch TEXT, role TEXT, recipient TEXT, county TEXT, source TEXT, created INTEGER, updated INTEGER, status TEXT, contact TEXT, consent TEXT, receipt TEXT, UNIQUE(batch,role));');
-for(const col of ['score INTEGER','tier TEXT']){try{db.exec('ALTER TABLE requests ADD COLUMN '+col);}catch{}}
-const stages=['New','Contacted','Booked','Closed'];
+for(const col of ['score INTEGER','tier TEXT','responded INTEGER']){try{db.exec('ALTER TABLE requests ADD COLUMN '+col);}catch{}}
+const stages=['New','Contacted','Booked','Consulted','Signed','Closed'];
 const digest=s=>createHash('sha256').update(s).digest();
 function encrypt(s){const iv=randomBytes(12), c=createCipheriv('aes-256-gcm',key,iv);const data=Buffer.concat([c.update(s,'utf8'),c.final()]);return Buffer.concat([iv,c.getAuthTag(),data]).toString('base64');}
 function decrypt(s){const b=Buffer.from(s,'base64'),c=createDecipheriv('aes-256-gcm',key,b.subarray(0,12));c.setAuthTag(b.subarray(12,28));return Buffer.concat([c.update(b.subarray(28)),c.final()]).toString();}
@@ -64,7 +64,7 @@ const server=http.createServer(async(req,res)=>{
  if(path==='/api/incidents')return json(200,await getIncidents());
  if(path==='/healthz')return json(200,{ok:true,mode:live?'live':'phone'});
  if(path==='/api/config')return json(200,{live,firmContact:env.FIRM_CONTACT||'',options:active.map(r=>({r,name:recipients[r],consent:consent(r)}))});
- if(path==='/api/queue'){const role=roleFor(req);const rows=db.prepare('SELECT id,recipient,county,source,created,status,contact,score,tier FROM requests WHERE role=? AND recipient=? ORDER BY status=\'New\' DESC, coalesce(score,-1) DESC, created DESC').all(role,recipients[role]);return json(200,rows.map(({contact,...row})=>({...row,...(contact?JSON.parse(decrypt(contact)):{})})));}
+ if(path==='/api/queue'){const role=roleFor(req);const rows=db.prepare('SELECT id,recipient,county,source,created,responded,status,contact,score,tier FROM requests WHERE role=? AND recipient=? ORDER BY status=\'New\' DESC, coalesce(score,-1) DESC, created DESC').all(role,recipients[role]);return json(200,rows.map(({contact,...row})=>({...row,...(contact?JSON.parse(decrypt(contact)):{})})));}
  const f=({'/':'index.html','/pima':'index.html','/maricopa':'index.html','/desk':'desk.html','/data':'data.html','/county-crashes.csv':'county-crashes.csv','/pima-fars.csv':'pima-fars.csv','/maricopa-fars.csv':'maricopa-fars.csv','/incidents.js':'incidents.js','/app.js':'app.js','/desk.js':'desk.js','/style.css':'style.css'})[path];
  if(!f)return json(404,{error:'Page not found.'});const county=path==='/pima'?'Pima County':path==='/maricopa'?'Maricopa County':'Arizona';
  res.writeHead(200,{'Content-Type':f.endsWith('.csv')?'text/csv':f.endsWith('.js')?'text/javascript':f.endsWith('.css')?'text/css':'text/html; charset=utf-8'});return res.end(files[f].replaceAll('{{area}}',county));}
@@ -79,7 +79,7 @@ const server=http.createServer(async(req,res)=>{
  const role=roleFor(req);
  if(path==='/api/stage'){
  if(!stages.includes(p.status))fail(400,'Invalid status.');
- if(!db.prepare("UPDATE requests SET status=?,updated=? WHERE id=? AND role=? AND recipient=? AND status!='Withdrawn'").run(p.status,Date.now(),p.id,role,recipients[role]).changes)fail(409,'Request unavailable.');
+ if(!db.prepare("UPDATE requests SET status=?,updated=?,responded=coalesce(responded,?) WHERE id=? AND role=? AND recipient=? AND status!='Withdrawn'").run(p.status,Date.now(),Date.now(),p.id,role,recipients[role]).changes)fail(409,'Request unavailable.');
  return json(200,{ok:true});}
  if(path==='/api/brief'){
  const rows=db.prepare('SELECT county,source,count(*) AS requests,sum(status=\'Booked\') AS booked FROM requests WHERE role=? AND recipient=? AND status!=\'Withdrawn\' GROUP BY county,source ORDER BY booked DESC,requests DESC').all(role,recipients[role]);
